@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+group = 'modularfoundry'
+version = '0.5.1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories { }
+
+sourceSets {
+    main { java { srcDirs = ['src'] } }
+    test { java { srcDirs = ['tests'] } }
+}
+
+dependencies {
+    // Mindustry v160.7 desktop.jar is compile-time only, not bundled as a mod dependency.
+    compileOnly files('libs/desktop.jar')
+}
+
+jar {
+    archiveBaseName = 'ModularFoundry'
+    archiveVersion = '0.5.1'
+    from('.') {
+        include 'mod.hjson'
+        include 'sprites/**'
+    }
+}

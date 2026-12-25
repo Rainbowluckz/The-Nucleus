@@ -1,0 +1,8 @@
+displayName: "Modular Foundry"
+name: "modular-foundry"
+author: "OpenAI"
+main: "modularfoundry.ModularFoundry"
+description: "Standalone modular production multiblock for Mindustry 160.7."
+version: "0.5.1"
+minGameVersion: 160
+java: true
